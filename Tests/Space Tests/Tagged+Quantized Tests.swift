@@ -11,12 +11,12 @@
         static var quantum: Double { 0.01 }
     }
 
-    private typealias QX = Coordinate.X<TestSpace>.Value<Double>
-    private typealias QY = Coordinate.Y<TestSpace>.Value<Double>
-    private typealias QDx = Displacement.X<TestSpace>.Value<Double>
-    private typealias QDy = Displacement.Y<TestSpace>.Value<Double>
-    private typealias QMag = Magnitude<TestSpace>.Value<Double>
-    private typealias QExtX = Extent.X<TestSpace>.Value<Double>
+    private typealias QX = Space::Space.Coordinate.X<TestSpace>.Value<Double>
+    private typealias QY = Space::Space.Coordinate.Y<TestSpace>.Value<Double>
+    private typealias QDx = Space::Space.Displacement.X<TestSpace>.Value<Double>
+    private typealias QDy = Space::Space.Displacement.Y<TestSpace>.Value<Double>
+    private typealias QMag = Space::Space.Magnitude<TestSpace>.Value<Double>
+    private typealias QExtX = Space::Space.Extent.X<TestSpace>.Value<Double>
 
     private func genericEqual<T: Equatable>(_ lhs: T, _ rhs: T) -> Bool {
         lhs == rhs

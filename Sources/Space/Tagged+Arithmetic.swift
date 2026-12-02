@@ -2,23 +2,23 @@ public import Tagged
 
 @inlinable
 public func width<Space, Scalar>(
-    _ dx: Displacement.X<Space>.Value<Scalar>
-) -> Extent.X<Space>.Value<Scalar> {
-    dx.retag(Extent.X<Space>.self)
+    _ dx: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Extent.X<Space>.Value<Scalar> {
+    dx.retag(Space::Space.Extent.X<Space>.self)
 }
 
 @inlinable
 public func height<Space, Scalar>(
-    _ dy: Displacement.Y<Space>.Value<Scalar>
-) -> Extent.Y<Space>.Value<Scalar> {
-    dy.retag(Extent.Y<Space>.self)
+    _ dy: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Extent.Y<Space>.Value<Scalar> {
+    dy.retag(Space::Space.Extent.Y<Space>.self)
 }
 
 @inlinable
 public func depth<Space, Scalar>(
-    _ dz: Displacement.Z<Space>.Value<Scalar>
-) -> Extent.Z<Space>.Value<Scalar> {
-    dz.retag(Extent.Z<Space>.self)
+    _ dz: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Extent.Z<Space>.Value<Scalar> {
+    dz.retag(Space::Space.Extent.Z<Space>.self)
 }
 
 extension Tagged::Tagged where Tag: Spatial, Underlying: AdditiveArithmetic {
@@ -65,665 +65,665 @@ public func max<Tag: Spatial, T: Comparable>(
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Displacement.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Displacement.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Displacement.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Displacement.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Displacement.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Displacement.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Displacement.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Displacement.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Magnitude<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Magnitude<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Extent.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Extent.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Extent.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Extent.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Extent.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Extent.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Extent.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Extent.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Extent.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Extent.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Extent.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Extent.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func < <Space, Scalar: Comparable>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying < rhs.underlying }
 
 @inlinable
 public func < <Space, Scalar: Comparable>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying < rhs.underlying }
 
 @inlinable
 public func <= <Space, Scalar: Comparable>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying <= rhs.underlying }
 
 @inlinable
 public func <= <Space, Scalar: Comparable>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying <= rhs.underlying }
 
 @inlinable
 public func > <Space, Scalar: Comparable>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying > rhs.underlying }
 
 @inlinable
 public func > <Space, Scalar: Comparable>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying > rhs.underlying }
 
 @inlinable
 public func >= <Space, Scalar: Comparable>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying >= rhs.underlying }
 
 @inlinable
 public func >= <Space, Scalar: Comparable>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying >= rhs.underlying }
 
 @inlinable
 public func == <Space, Scalar: Equatable>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying == rhs.underlying }
 
 @inlinable
 public func == <Space, Scalar: Equatable>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) -> Bool { lhs.underlying == rhs.underlying }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Area<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Area<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Measure<1, Space>.Value<Scalar>,
-    rhs: Measure<1, Space>.Value<Scalar>
-) -> Measure<2, Space>.Value<Scalar> {
+    lhs: Space::Space.Measure<1, Space>.Value<Scalar>,
+    rhs: Space::Space.Measure<1, Space>.Value<Scalar>
+) -> Space::Space.Measure<2, Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Measure<1, Space>.Value<Scalar>,
-    rhs: Measure<2, Space>.Value<Scalar>
-) -> Measure<3, Space>.Value<Scalar> {
+    lhs: Space::Space.Measure<1, Space>.Value<Scalar>,
+    rhs: Space::Space.Measure<2, Space>.Value<Scalar>
+) -> Space::Space.Measure<3, Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func * <Space, Scalar: Swift::Numeric>(
-    lhs: Measure<2, Space>.Value<Scalar>,
-    rhs: Measure<1, Space>.Value<Scalar>
-) -> Measure<3, Space>.Value<Scalar> {
+    lhs: Space::Space.Measure<2, Space>.Value<Scalar>,
+    rhs: Space::Space.Measure<1, Space>.Value<Scalar>
+) -> Space::Space.Measure<3, Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying * rhs.underlying)
 }
 
 @inlinable
 public func / <Space, Scalar: FloatingPoint>(
-    lhs: Area<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Magnitude<Space>.Value<Scalar> {
+    lhs: Space::Space.Area<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Magnitude<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying / rhs.underlying)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Displacement.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Displacement.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Displacement.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Displacement.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Displacement.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Displacement.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Displacement.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Displacement.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Displacement.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Displacement.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Displacement.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Displacement.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Displacement.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -731,16 +731,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Displacement.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.X<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -748,16 +748,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -765,16 +765,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Displacement.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Y<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -782,16 +782,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -799,16 +799,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Displacement.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Displacement.Z<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -816,169 +816,169 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Magnitude<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -986,16 +986,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -1003,16 +1003,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -1020,16 +1020,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -1037,16 +1037,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -1054,16 +1054,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Magnitude<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -1071,169 +1071,169 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Extent.X<Space>.Value<Scalar>,
-    rhs: Coordinate.X<Space>.Value<Scalar>
-) -> Coordinate.X<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.X<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.X<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Extent.Y<Space>.Value<Scalar>,
-    rhs: Coordinate.Y<Space>.Value<Scalar>
-) -> Coordinate.Y<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Y<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Y<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func - <Space, Scalar: AdditiveArithmetic>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
 }
 
 @inlinable
 public func - <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
 }
 
 @inlinable
 public func + <Space, Scalar: BinaryFloatingPoint>(
-    lhs: Extent.Z<Space>.Value<Scalar>,
-    rhs: Coordinate.Z<Space>.Value<Scalar>
-) -> Coordinate.Z<Space>.Value<Scalar> {
+    lhs: Space::Space.Extent.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Coordinate.Z<Space>.Value<Scalar>
+) -> Space::Space.Coordinate.Z<Space>.Value<Scalar> {
     ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
 
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -1241,16 +1241,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.X<Space>.Value<Scalar>,
-    rhs: Extent.X<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.X<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.X<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -1258,16 +1258,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -1275,16 +1275,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Y<Space>.Value<Scalar>,
-    rhs: Extent.Y<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Y<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Y<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }
@@ -1292,16 +1292,16 @@ public func -= <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs + rhs
 }
 
 @inlinable
 public func += <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying + rhs.underlying, in: Space.self)
 }
@@ -1309,16 +1309,16 @@ public func += <Space, Scalar: BinaryFloatingPoint>(
 @_disfavoredOverload
 @inlinable
 public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = lhs - rhs
 }
 
 @inlinable
 public func -= <Space, Scalar: BinaryFloatingPoint>(
-    lhs: inout Coordinate.Z<Space>.Value<Scalar>,
-    rhs: Extent.Z<Space>.Value<Scalar>
+    lhs: inout Space::Space.Coordinate.Z<Space>.Value<Scalar>,
+    rhs: Space::Space.Extent.Z<Space>.Value<Scalar>
 ) {
     lhs = ._quantize(lhs.underlying - rhs.underlying, in: Space.self)
 }

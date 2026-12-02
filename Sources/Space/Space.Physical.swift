@@ -7,7 +7,7 @@ extension Space {
 extension Space.Physical {
     /// A physical length given in metres.
     @inlinable
-    public static func metres<Scalar>(_ scalar: Scalar) -> Magnitude<Space.Physical>.Value<Scalar> {
-        Magnitude<Space.Physical>.amount(scalar)
+    public static func metres<Scalar>(_ scalar: Scalar) -> Space::Space.Magnitude<Space.Physical>.Value<Scalar> {
+        Space::Space.Magnitude<Space.Physical>.amount(scalar)
     }
 }

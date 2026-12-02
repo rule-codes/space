@@ -1,9 +1,11 @@
-public enum Extent {}
-
-extension Extent {
+extension Space {
+    public enum Extent {}
 }
 
-extension Extent.X: Spatial {}
-extension Extent.Y: Spatial {}
-extension Extent.Z: Spatial {}
-extension Extent.Vector: Spatial {}
+extension Space::Space.Extent {
+}
+
+extension Space::Space.Extent.X: Spatial {}
+extension Space::Space.Extent.Y: Spatial {}
+extension Space::Space.Extent.Z: Spatial {}
+extension Space::Space.Extent.Vector: Spatial {}

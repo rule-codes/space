@@ -1,30 +1,32 @@
 public import Tagged
 
-public enum Measure<let N: Int, Space> {}
+extension Space {
+    public enum Measure<let N: Int, Space> {}
 
-extension Measure: Spatial {}
+    public typealias Magnitude<Space> = Space::Space.Measure<1, Space>
 
-public typealias Magnitude<Space> = Measure<1, Space>
+    public typealias Area<Space> = Space::Space.Measure<2, Space>
 
-public typealias Area<Space> = Measure<2, Space>
+    public typealias Volume<Space> = Space::Space.Measure<3, Space>
 
-public typealias Volume<Space> = Measure<3, Space>
+    public typealias Length<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
 
-extension Measure {
+    public typealias Radius<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
 
-    public typealias Value<Scalar> = Tagged::Tagged<Measure<N, Space>, Scalar>
+    public typealias Diameter<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
+
+    public typealias Distance<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
+
+    public typealias Circumference<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
+
+    public typealias Perimeter<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
+
+    public typealias ArcLength<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
 }
 
-public typealias Length<Space, Scalar> = Magnitude<Space>.Value<Scalar>
+extension Space::Space.Measure: Spatial {}
 
-public typealias Radius<Space, Scalar> = Magnitude<Space>.Value<Scalar>
+extension Space::Space.Measure {
 
-public typealias Diameter<Space, Scalar> = Magnitude<Space>.Value<Scalar>
-
-public typealias Distance<Space, Scalar> = Magnitude<Space>.Value<Scalar>
-
-public typealias Circumference<Space, Scalar> = Magnitude<Space>.Value<Scalar>
-
-public typealias Perimeter<Space, Scalar> = Magnitude<Space>.Value<Scalar>
-
-public typealias ArcLength<Space, Scalar> = Magnitude<Space>.Value<Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Measure<N, Space>, Scalar>
+}

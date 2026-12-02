@@ -1,16 +1,16 @@
 public import Tagged
 
-extension Extent.X {
+extension Space::Space.Extent.X {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Extent.X<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Extent.X<Space>, Scalar>
 }
 
-extension Extent.Y {
+extension Space::Space.Extent.Y {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Extent.Y<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Extent.Y<Space>, Scalar>
 }
 
-extension Extent.Z {
+extension Space::Space.Extent.Z {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Extent.Z<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Extent.Z<Space>, Scalar>
 }

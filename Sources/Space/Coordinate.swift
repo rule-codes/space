@@ -1,10 +1,12 @@
-public enum Coordinate {}
-
-extension Coordinate {
+extension Space {
+    public enum Coordinate {}
 }
 
-extension Coordinate.X: Spatial {}
-extension Coordinate.Y: Spatial {}
-extension Coordinate.Z: Spatial {}
-extension Coordinate.W: Spatial {}
-extension Coordinate.Vector: Spatial {}
+extension Space::Space.Coordinate {
+}
+
+extension Space::Space.Coordinate.X: Spatial {}
+extension Space::Space.Coordinate.Y: Spatial {}
+extension Space::Space.Coordinate.Z: Spatial {}
+extension Space::Space.Coordinate.W: Spatial {}
+extension Space::Space.Coordinate.Vector: Spatial {}

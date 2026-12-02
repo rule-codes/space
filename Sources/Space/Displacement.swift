@@ -1,10 +1,12 @@
-public enum Displacement {}
-
-extension Displacement {
+extension Space {
+    public enum Displacement {}
 }
 
-extension Displacement.X: Spatial {}
-extension Displacement.Y: Spatial {}
-extension Displacement.Z: Spatial {}
-extension Displacement.W: Spatial {}
-extension Displacement.Vector: Spatial {}
+extension Space::Space.Displacement {
+}
+
+extension Space::Space.Displacement.X: Spatial {}
+extension Space::Space.Displacement.Y: Spatial {}
+extension Space::Space.Displacement.Z: Spatial {}
+extension Space::Space.Displacement.W: Spatial {}
+extension Space::Space.Displacement.Vector: Spatial {}

@@ -1,21 +1,21 @@
 public import Tagged
 
-extension Coordinate.X {
+extension Space::Space.Coordinate.X {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Coordinate.X<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Coordinate.X<Space>, Scalar>
 }
 
-extension Coordinate.Y {
+extension Space::Space.Coordinate.Y {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Coordinate.Y<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Coordinate.Y<Space>, Scalar>
 }
 
-extension Coordinate.Z {
+extension Space::Space.Coordinate.Z {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Coordinate.Z<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Coordinate.Z<Space>, Scalar>
 }
 
-extension Coordinate.W {
+extension Space::Space.Coordinate.W {
 
-    public typealias Value<Scalar> = Tagged::Tagged<Coordinate.W<Space>, Scalar>
+    public typealias Value<Scalar> = Tagged::Tagged<Space::Space.Coordinate.W<Space>, Scalar>
 }
