@@ -7,19 +7,12 @@ public func sqrt<Space, Scalar: FloatingPoint>(
     Tagged::Tagged(_unchecked: value.underlying.squareRoot())
 }
 
-extension Tagged::Tagged where Tag: Spatial {
+extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloatingPoint {
 
-    @_disfavoredOverload
+    /// The value on the grid of the tag's space: snapped to the nearest tick when the space is quantized and the
+    /// `Quantizer` trait is enabled, otherwise `value` as it is.
     @inlinable
-    public init(_ value: Underlying) {
-        self.init(_unchecked: value)
-    }
-}
-
-extension Tagged::Tagged where Tag: Spatial, Underlying: BinaryFloatingPoint {
-
-    @inlinable
-    public init(_ value: Underlying) {
-        self = ._quantize(value, in: Tag.Space.self)
+    public static func quantized(_ value: Underlying) -> Self {
+        ._quantize(value, in: Tag.Frame.self)
     }
 }

@@ -18,7 +18,7 @@
         }
     }
 
-    extension Tagged::Tagged where Tag: Spatial, Tag.Space: Quantizer::Quantized, Underlying: BinaryFloatingPoint {
+    extension Tagged::Tagged where Tag: Space::Space.Spatial, Tag.Frame: Quantizer::Quantized, Underlying: BinaryFloatingPoint {
 
         @inlinable
         public var ticks: Int64 {
@@ -26,15 +26,16 @@
         }
 
         public func ticks<T: FixedWidthInteger>(as type: T.Type) throws(Quantizer<Underlying>.Error) -> T {
-            let grid = try Quantizer<Underlying>(quantum: Tag.Space.quantum(as: Underlying.self))
+            let grid = try Quantizer<Underlying>(quantum: Tag.Frame.quantum(as: Underlying.self))
             return try grid.ticks(for: underlying, as: type)
         }
 
+        /// The value at tick `ticks` of the space's grid.
         @inlinable
-        public init(ticks: Int64) {
+        public static func ticks(_ ticks: Int64) -> Self {
             do {
-                let grid = try Quantizer<Underlying>(quantum: Tag.Space.quantum(as: Underlying.self))
-                self.init(_unchecked: try grid.value(at: ticks))
+                let grid = try Quantizer<Underlying>(quantum: Tag.Frame.quantum(as: Underlying.self))
+                return Self(_unchecked: try grid.value(at: ticks))
             } catch {
                 preconditionFailure("Spatial tick conversion requires a valid grid and finite result: \(error)")
             }

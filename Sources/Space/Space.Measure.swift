@@ -24,7 +24,9 @@ extension Space {
     public typealias ArcLength<Space, Scalar> = Space::Space.Magnitude<Space>.Value<Scalar>
 }
 
-extension Space::Space.Measure: Spatial {}
+extension Space::Space.Measure: Space::Space.Spatial {
+    public typealias Frame = Space
+}
 
 extension Space::Space.Measure {
 

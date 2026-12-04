@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Space", targets: ["Space"]),
-        .library(name: "Space Standard Library Integration", targets: ["Space Standard Library Integration"]),
-        .library(name: "Space Foundation Library Integration", targets: ["Space Foundation Library Integration"]),
-        .library(name: "Space Test Support", targets: ["Space Test Support"]),
+        .library(name: "Space", targets: ["Space"])
     ],
     traits: [
         .trait(name: "Quantizer", description: "Grid quantization of spatial values"),
@@ -47,28 +44,6 @@ let package = Package(
             ],
             path: "Sources/Space"
         ),
-        .target(
-            name: "Space Standard Library Integration",
-            dependencies: [
-                .target(name: "Space")
-            ],
-            path: "Sources/Space Standard Library Integration"
-        ),
-        .target(
-            name: "Space Foundation Library Integration",
-            dependencies: [
-                .target(name: "Space"),
-                .target(name: "Space Standard Library Integration"),
-            ],
-            path: "Sources/Space Foundation Library Integration"
-        ),
-        .target(
-            name: "Space Test Support",
-            dependencies: [
-                .target(name: "Space")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Space Tests",
             dependencies: [
@@ -76,9 +51,6 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Quantizer", package: "quantizer"),
                 .product(name: "Scale", package: "scale"),
-                .target(name: "Space Test Support"),
-                .target(name: "Space Standard Library Integration"),
-                .target(name: "Space Foundation Library Integration"),
             ],
             path: "Tests/Space Tests"
         ),

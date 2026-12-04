@@ -21,7 +21,7 @@ public func depth<Space, Scalar>(
     dz.retag(Space::Space.Extent.Z<Space>.self)
 }
 
-extension Tagged::Tagged where Tag: Spatial, Underlying: AdditiveArithmetic {
+extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: AdditiveArithmetic {
 
     /// No extent, or the origin. A measure takes its zero from swift-quantity, which this yields to.
     @_disfavoredOverload
@@ -31,7 +31,7 @@ extension Tagged::Tagged where Tag: Spatial, Underlying: AdditiveArithmetic {
     }
 }
 
-extension Tagged::Tagged where Tag: Spatial, Underlying: SignedNumeric {
+extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: SignedNumeric {
 
     @_disfavoredOverload
     @inlinable
@@ -41,14 +41,14 @@ extension Tagged::Tagged where Tag: Spatial, Underlying: SignedNumeric {
 }
 
 @inlinable
-public func abs<Tag: Spatial, T: SignedNumeric & Comparable>(
+public func abs<Tag: Space::Space.Spatial, T: SignedNumeric & Comparable>(
     _ x: Tagged::Tagged<Tag, T>
 ) -> Tagged::Tagged<Tag, T> {
     x.map { abs($0) }
 }
 
 @inlinable
-public func min<Tag: Spatial, T: Comparable>(
+public func min<Tag: Space::Space.Spatial, T: Comparable>(
     _ x: Tagged::Tagged<Tag, T>,
     _ y: Tagged::Tagged<Tag, T>
 ) -> Tagged::Tagged<Tag, T> {
@@ -56,7 +56,7 @@ public func min<Tag: Spatial, T: Comparable>(
 }
 
 @inlinable
-public func max<Tag: Spatial, T: Comparable>(
+public func max<Tag: Space::Space.Spatial, T: Comparable>(
     _ x: Tagged::Tagged<Tag, T>,
     _ y: Tagged::Tagged<Tag, T>
 ) -> Tagged::Tagged<Tag, T> {
