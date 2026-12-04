@@ -55,6 +55,30 @@
             }
         }
 
+        /// The deprecated initializers forward to `quantized(_:)` and `ticks(_:)`, so a caller that has not yet been
+        /// rewritten keeps the snapping of `main`.
+        @Suite
+        struct `Deprecated forwarders` {
+
+            @available(*, deprecated)
+            @Test
+            func `init(_:) snaps like quantized(_:)`() {
+                // A variable, not a literal: `QX(1.234)` is a literal coercion and calls `init(floatLiteral:)`.
+                let value = 1.234
+                let x = QX(value)
+                let y: QX = .init(value)
+                #expect(x == QX.quantized(value))
+                #expect(y == QX.quantized(value))
+                #expect(x.underlying != value)
+            }
+
+            @available(*, deprecated)
+            @Test
+            func `init(ticks:) is ticks(_:)`() {
+                #expect(QX(ticks: 14940) == QX.ticks(14940))
+            }
+        }
+
         @Suite
         struct `Tick Equality` {
 

@@ -15,4 +15,10 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloa
     public static func quantized(_ value: Underlying) -> Self {
         ._quantize(value, in: Tag.Frame.self)
     }
+
+    @available(*, deprecated, message: "rewrite: Tagged.quantized($0)")
+    @inlinable
+    public init(_ value: Underlying) {
+        self = .quantized(value)
+    }
 }

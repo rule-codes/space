@@ -40,5 +40,11 @@
                 preconditionFailure("Spatial tick conversion requires a valid grid and finite result: \(error)")
             }
         }
+
+        @available(*, deprecated, message: "rewrite: Tagged.ticks($0)")
+        @inlinable
+        public init(ticks: Int64) {
+            self = .ticks(ticks)
+        }
     }
 #endif

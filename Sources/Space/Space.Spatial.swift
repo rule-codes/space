@@ -3,3 +3,6 @@ extension Space {
         associatedtype Frame
     }
 }
+
+@available(*, deprecated, renamed: "Space.Spatial")
+public typealias Spatial = Space::Space.Spatial
