@@ -4,7 +4,7 @@
     import Tagged
     import Testing
 
-    private enum TestSpace: Quantizer::Quantized {}
+    private enum TestSpace: Quantizable {}
 
     extension TestSpace {
         typealias Scalar = Double

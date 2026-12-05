@@ -3,7 +3,7 @@
     import Space
     import Testing
 
-    private enum TestQuantizedSpace: Quantizer::Quantized {}
+    private enum TestQuantizedSpace: Quantizable {}
 
     extension TestQuantizedSpace {
         typealias Scalar = Double

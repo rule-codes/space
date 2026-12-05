@@ -4,7 +4,7 @@
     import Tagged
     import Testing
 
-    private enum WideGrid: Quantized {}
+    private enum WideGrid: Quantizable {}
 
     extension WideGrid {
         static var quantum: Double { 1 }

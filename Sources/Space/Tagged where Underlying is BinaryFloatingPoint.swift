@@ -12,7 +12,7 @@ extension Tagged::Tagged where Underlying: BinaryFloatingPoint {
     internal static func _quantize<S>(_ value: Underlying, in space: S.Type) -> Self {
         #if Quantizer
             #if !hasFeature(Embedded)
-                guard let quantized = S.self as? any Quantizer::Quantized.Type else {
+                guard let quantized = S.self as? any Quantizable.Type else {
                     return Self(_unchecked: value)
                 }
                 return _quantize(value, quantizedBy: quantized)

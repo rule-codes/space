@@ -5,7 +5,7 @@
     extension Tagged::Tagged where Underlying: BinaryFloatingPoint {
 
         @usableFromInline
-        internal static func _quantize<Q: Quantizer::Quantized>(
+        internal static func _quantize<Q: Quantizable>(
             _ value: Underlying,
             quantizedBy space: Q.Type
         ) -> Self {
@@ -18,7 +18,7 @@
         }
     }
 
-    extension Tagged::Tagged where Tag: Space::Space.Spatial, Tag.Frame: Quantizer::Quantized, Underlying: BinaryFloatingPoint {
+    extension Tagged::Tagged where Tag: Space::Space.Spatial, Tag.Frame: Quantizable, Underlying: BinaryFloatingPoint {
 
         @inlinable
         public var ticks: Int64 {
