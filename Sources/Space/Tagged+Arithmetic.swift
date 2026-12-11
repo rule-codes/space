@@ -23,7 +23,6 @@ public func depth<Space, Scalar>(
 
 extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: AdditiveArithmetic {
 
-    /// No extent, or the origin. A measure takes its zero from swift-quantity, which this yields to.
     @_disfavoredOverload
     @inlinable
     public static var zero: Self {

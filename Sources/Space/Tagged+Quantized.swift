@@ -30,7 +30,6 @@
             return try grid.ticks(for: underlying, as: type)
         }
 
-        /// The value at tick `ticks` of the space's grid.
         @inlinable
         public static func ticks(_ ticks: Int64) -> Self {
             do {
