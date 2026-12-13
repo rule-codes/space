@@ -56,27 +56,6 @@
         }
 
         @Suite
-        struct `Deprecated forwarders` {
-
-            @available(*, deprecated)
-            @Test
-            func `init(_:) snaps like quantized(_:)`() {
-                let value = 1.234
-                let x = QX(value)
-                let y: QX = .init(value)
-                #expect(x == QX.quantized(value))
-                #expect(y == QX.quantized(value))
-                #expect(x.underlying != value)
-            }
-
-            @available(*, deprecated)
-            @Test
-            func `init(ticks:) is ticks(_:)`() {
-                #expect(QX(ticks: 14940) == QX.ticks(14940))
-            }
-        }
-
-        @Suite
         struct `Tick Equality` {
 
             @Test

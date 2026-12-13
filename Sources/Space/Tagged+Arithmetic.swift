@@ -21,24 +21,6 @@ public func depth<Space, Scalar>(
     dz.retag(Space::Space.Extent.Z<Space>.self)
 }
 
-extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: AdditiveArithmetic {
-
-    @_disfavoredOverload
-    @inlinable
-    public static var zero: Self {
-        Self(_unchecked: .zero)
-    }
-}
-
-extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: SignedNumeric {
-
-    @_disfavoredOverload
-    @inlinable
-    public static prefix func - (value: Self) -> Self {
-        value.map { -$0 }
-    }
-}
-
 @inlinable
 public func abs<Tag: Space::Space.Spatial, T: SignedNumeric & Comparable>(
     _ x: Tagged::Tagged<Tag, T>

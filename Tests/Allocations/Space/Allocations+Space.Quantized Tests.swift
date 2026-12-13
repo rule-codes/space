@@ -3,15 +3,15 @@
     import Space
     import Testing
 
-    enum CountedGrid: Quantizable {}
+    enum `Counted Grid`: Quantizable {}
 
-    extension CountedGrid {
+    extension `Counted Grid` {
         typealias Scalar = Double
         static var quantum: Double { 0.01 }
     }
 
     extension Allocations {
-        typealias GridX = Space::Space.Coordinate.X<CountedGrid>.Value<Double>
+        typealias GridX = Space::Space.Coordinate.X<`Counted Grid`>.Value<Double>
 
         @Test
         func `Space quantized by hand`() {
@@ -26,7 +26,7 @@
         @Test
         func `Space ticks as by hand`() {
             Self.record("Tagged::Tagged.ticks(as:)", expected: 0) {
-                Benchmark.consume(try? GridX.quantized(1.25).ticks(as: Int32.self))
+                do throws(Quantizer<Double>.Error) { Benchmark.consume(try GridX.quantized(1.25).ticks(as: Int32.self)) } catch {}
             }
         }
 

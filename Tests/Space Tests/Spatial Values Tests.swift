@@ -7,23 +7,23 @@ enum `Spatial Values Tests` {}
 extension `Spatial Values Tests` {
     @Suite
     struct `Spatial - Tagged Values` {
-        enum TestSpace {}
+        enum Plane {}
 
         @Test
         func `Tagged with X Coordinate`() {
-            let x: Space::Space.Coordinate.X<TestSpace>.Value<Double> = Tagged::Tagged(10.0)
+            let x: Space::Space.Coordinate.X<Plane>.Value<Double> = Tagged::Tagged(10.0)
             #expect(x == 10.0)
         }
 
         @Test
         func `Tagged with Y Displacement`() {
-            let dy: Space::Space.Displacement.Y<TestSpace>.Value<Double> = Tagged::Tagged(5.0)
+            let dy: Space::Space.Displacement.Y<Plane>.Value<Double> = Tagged::Tagged(5.0)
             #expect(dy == 5.0)
         }
 
         @Test
         func `Tagged with Magnitude`() {
-            let mag: Space::Space.Magnitude<TestSpace>.Value<Double> = Tagged::Tagged(3.14)
+            let mag: Space::Space.Magnitude<Plane>.Value<Double> = Tagged::Tagged(3.14)
             #expect(mag == 3.14)
         }
 

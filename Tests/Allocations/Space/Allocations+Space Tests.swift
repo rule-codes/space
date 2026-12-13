@@ -3,19 +3,19 @@
     import Space
     import Testing
 
-    enum CountedFrame {}
+    enum `Counted Frame` {}
 
     extension Allocations {
-        typealias CoordinateX = Space::Space.Coordinate.X<CountedFrame>.Value<Double>
-        typealias CoordinateY = Space::Space.Coordinate.Y<CountedFrame>.Value<Int>
-        typealias CoordinateZ = Space::Space.Coordinate.Z<CountedFrame>.Value<Double>
-        typealias DisplacementX = Space::Space.Displacement.X<CountedFrame>.Value<Double>
-        typealias DisplacementY = Space::Space.Displacement.Y<CountedFrame>.Value<Int>
-        typealias DisplacementZ = Space::Space.Displacement.Z<CountedFrame>.Value<Int>
-        typealias ExtentX = Space::Space.Extent.X<CountedFrame>.Value<Int>
-        typealias ExtentY = Space::Space.Extent.Y<CountedFrame>.Value<Double>
-        typealias Length = Space::Space.Magnitude<CountedFrame>.Value<Double>
-        typealias Area = Space::Space.Area<CountedFrame>.Value<Double>
+        typealias CoordinateX = Space::Space.Coordinate.X<`Counted Frame`>.Value<Double>
+        typealias CoordinateY = Space::Space.Coordinate.Y<`Counted Frame`>.Value<Int>
+        typealias CoordinateZ = Space::Space.Coordinate.Z<`Counted Frame`>.Value<Double>
+        typealias DisplacementX = Space::Space.Displacement.X<`Counted Frame`>.Value<Double>
+        typealias DisplacementY = Space::Space.Displacement.Y<`Counted Frame`>.Value<Int>
+        typealias DisplacementZ = Space::Space.Displacement.Z<`Counted Frame`>.Value<Int>
+        typealias ExtentX = Space::Space.Extent.X<`Counted Frame`>.Value<Int>
+        typealias ExtentY = Space::Space.Extent.Y<`Counted Frame`>.Value<Double>
+        typealias Length = Space::Space.Magnitude<`Counted Frame`>.Value<Double>
+        typealias Area = Space::Space.Area<`Counted Frame`>.Value<Double>
 
         @Test
         func `Space coordinate plus displacement by hand`() {
@@ -31,7 +31,7 @@
         func `Space coordinate plus assign by hand`() {
             Self.record("+=(_:_:)", expected: 0) {
                 var coordinate = CoordinateZ(1)
-                coordinate += Space::Space.Displacement.Z<CountedFrame>.Value<Double>(2)
+                coordinate += Space::Space.Displacement.Z<`Counted Frame`>.Value<Double>(2)
                 Benchmark.consume(coordinate)
             }
         }
@@ -96,7 +96,7 @@
         @Test
         func `Space measure dimension by hand`() {
             Self.record("Space::Space.Measure.dimension", expected: 0) {
-                Benchmark.consume(Space::Space.Area<CountedFrame>.dimension)
+                Benchmark.consume(Space::Space.Area<`Counted Frame`>.dimension)
             }
         }
     }

@@ -24,3 +24,23 @@ extension Tagged::Tagged where Underlying: BinaryFloatingPoint {
         #endif
     }
 }
+
+#if Quantizer
+    #if !hasFeature(Embedded)
+        extension Tagged::Tagged where Underlying: BinaryFloatingPoint {
+
+            @usableFromInline
+            internal static func _quantize<Q: Quantizable>(
+                _ value: Underlying,
+                quantizedBy space: Q.Type
+            ) -> Self {
+                do throws(Quantizer<Underlying>.Error) {
+                    let grid = try Quantizer<Underlying>(quantum: Q.quantum(as: Underlying.self))
+                    return Self(_unchecked: try grid(value))
+                } catch {
+                    preconditionFailure("Spatial quantization requires a valid grid and representable finite value: \(error)")
+                }
+            }
+        }
+    #endif
+#endif
