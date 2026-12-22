@@ -38,7 +38,7 @@ extension Tagged::Tagged where Underlying: BinaryFloatingPoint {
                     let grid = try Quantizer<Underlying>(quantum: Q.quantum(as: Underlying.self))
                     return Self(_unchecked: try grid(value))
                 } catch {
-                    preconditionFailure("Spatial quantization requires a valid grid and representable finite value: \(error)")
+                    preconditionFailure()
                 }
             }
         }

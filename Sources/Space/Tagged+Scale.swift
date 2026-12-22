@@ -364,15 +364,6 @@
         ._quantize(lhs.underlying / rhs.value, in: Space.self)
     }
 
-    @_disfavoredOverload
-    @inlinable
-    public func * <Space, Scalar: FloatingPoint>(
-        lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
-        rhs: Scale<1, Scalar>
-    ) -> Space::Space.Magnitude<Space>.Value<Scalar> {
-        Tagged::Tagged(_unchecked: lhs.underlying * rhs.value)
-    }
-
     @inlinable
     public func * <Space, Scalar: BinaryFloatingPoint>(
         lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
@@ -381,30 +372,12 @@
         ._quantize(lhs.underlying * rhs.value, in: Space.self)
     }
 
-    @_disfavoredOverload
-    @inlinable
-    public func * <Space, Scalar: FloatingPoint>(
-        lhs: Scale<1, Scalar>,
-        rhs: Space::Space.Magnitude<Space>.Value<Scalar>
-    ) -> Space::Space.Magnitude<Space>.Value<Scalar> {
-        Tagged::Tagged(_unchecked: lhs.value * rhs.underlying)
-    }
-
     @inlinable
     public func * <Space, Scalar: BinaryFloatingPoint>(
         lhs: Scale<1, Scalar>,
         rhs: Space::Space.Magnitude<Space>.Value<Scalar>
     ) -> Space::Space.Magnitude<Space>.Value<Scalar> {
         ._quantize(lhs.value * rhs.underlying, in: Space.self)
-    }
-
-    @_disfavoredOverload
-    @inlinable
-    public func / <Space, Scalar: FloatingPoint>(
-        lhs: Space::Space.Magnitude<Space>.Value<Scalar>,
-        rhs: Scale<1, Scalar>
-    ) -> Space::Space.Magnitude<Space>.Value<Scalar> {
-        Tagged::Tagged(_unchecked: lhs.underlying / rhs.value)
     }
 
     @inlinable

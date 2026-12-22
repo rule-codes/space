@@ -141,22 +141,6 @@ public func -= <Space, Scalar: AdditiveArithmetic>(
 }
 
 @inlinable
-public func += <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Space::Space.Magnitude<Space>.Value<Scalar>,
-    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
-) {
-    lhs = lhs + rhs
-}
-
-@inlinable
-public func -= <Space, Scalar: AdditiveArithmetic>(
-    lhs: inout Space::Space.Magnitude<Space>.Value<Scalar>,
-    rhs: Space::Space.Magnitude<Space>.Value<Scalar>
-) {
-    lhs = lhs - rhs
-}
-
-@inlinable
 public func + <Space, Scalar: AdditiveArithmetic>(
     lhs: Space::Space.Extent.X<Space>.Value<Scalar>,
     rhs: Space::Space.Extent.X<Space>.Value<Scalar>

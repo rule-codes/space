@@ -35,7 +35,7 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloa
 
         @inlinable
         public var ticks: Int64 {
-            do throws(Quantizer<Underlying>.Error) { return try ticks(as: Int64.self) } catch { preconditionFailure("Spatial ticks do not fit Int64: \(error)") }
+            do throws(Quantizer<Underlying>.Error) { return try ticks(as: Int64.self) } catch { preconditionFailure() }
         }
 
         public func ticks<T: FixedWidthInteger>(as type: T.Type) throws(Quantizer<Underlying>.Error) -> T {
@@ -49,7 +49,7 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloa
                 let grid = try Quantizer<Underlying>(quantum: Tag.Frame.quantum(as: Underlying.self))
                 return Self(_unchecked: try grid.value(at: ticks))
             } catch {
-                preconditionFailure("Spatial tick conversion requires a valid grid and finite result: \(error)")
+                preconditionFailure()
             }
         }
     }
