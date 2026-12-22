@@ -1,16 +1,92 @@
 # space
 
-Use this package when single scalar quantities in a coordinate space must not be confused: a position on one axis versus an offset along it, one axis versus another, one frame versus another, a length versus an area. Every value is a `Tagged::Tagged` whose tag carries the role, the axis and a phantom `Space`. Start from `Coordinate.X<Space>.Value<Scalar>`, `Displacement.X<Space>.Value<Scalar>`, `Extent.X<Space>.Value<Scalar>` and `Measure<N, Space>.Value<Scalar>` (`Magnitude`, `Area` and `Volume` are `Measure` with `N` of 1, 2 and 3). For whole points, vectors, rectangles and transforms built from these values, use geometry instead.
+Use this package when single scalar quantities in a coordinate space must not be confused: a position on one axis versus an offset along it, one axis versus another, one frame versus another, a length versus an area.
 
-## Laws
+Class: atom.
 
-- A `Measure<N, Space>` is a quantity of quantity, which this package re-exports: its dimension is length to the power `N`, in its space's unit, and it adds, subtracts, negates, scales and compares through quantity. `Space.Physical` is the space things are in, whose unit is the metre, so `Magnitude<Space.Physical>`, `Area<Space.Physical>` and `Volume<Space.Physical>` are the lengths, areas and volumes of physics, and `Space.Physical.metres(_:)` makes a length. This package's own `zero` and negation for spatial values yield to quantity's, so a measure has one of each.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
-- Coordinates and displacements form an affine space: `start + (end - start) == end`. With integer scalars this holds exactly.
-- No value is constrained in sign. `Extent` and `Measure` values may be negative: `width` of a negative displacement is a negative extent, and the cube of a negative length is a negative volume. `sqrt` of a negative area yields NaN; it does not trap.
-- Quantization applies only to `BinaryFloatingPoint` scalars whose `Space` conforms to `Quantized`, and only when the `Quantizer` trait is enabled. Otherwise every value is stored exactly as computed.
-- In a quantized space the value is snapped to the nearest point on the space's grid by `quantized(_:)`, by every operation that yields a `Coordinate` (adding or subtracting a `Displacement`, `Magnitude` or `Extent`, and the compound assignments), by coordinate minus coordinate, which yields a `Displacement`, and by multiplying or dividing a `Displacement`, `Magnitude` or `Extent` by a `Scale`. Other operations do not re-quantize: sums and differences of displacements, magnitudes, extents and areas, products, `sqrt`, negation, `abs`, `.zero`, `width`, `height` and `depth`. `Tagged::Tagged(_unchecked:)` never quantizes. `ticks(_:)` makes the value at a tick. The deprecated `init(_:)` and `init(ticks:)` of a floating-point spatial value forward to `quantized(_:)` and `ticks(_:)`, so they still snap; `rule codes rename` rewrites their calls.
-- Quantized values are canonical: each tick has exactly one bit pattern. Accumulating steps and adding the total once give the same bits, and a compound assignment gives the same bits as the operator it abbreviates.
-- Equality and hashing compare the stored scalar, not the tick, and agree in concrete and generic contexts. Two values on the same tick are equal because quantization stores them identically; two off-grid values on the same tick may still be unequal.
-- Ticks have no implicit machine bound: a quantized value may lie outside the `Int64` range. `ticks(as:)` throws when the tick does not fit the requested integer type.
-- In a quantized space these conditions trap: an invalid grid, or a value that is not finite or cannot be represented (in `quantized(_:)`, `ticks(_:)` and every quantizing operation), and a tick that does not fit `Int64` (in `ticks`).
+## Install
+
+- `.package(url: "https://github.com/rule-codes/space", branch: "main")`
+- `.product(name: "Space", package: "space")`
+
+## Products
+
+- `Space` (library)
+
+## Traits
+
+- `Quantizer`
+- `Scale`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Space
+
+- `Space` (enum)
+- `Space.ArcLength` (typealias)
+- `Space.Area` (typealias)
+- `Space.Circumference` (typealias)
+- `Space.Coordinate` (enum)
+- `Space.Coordinate.Vector` (enum)
+- `Space.Coordinate.Vector.Frame` (typealias)
+- `Space.Coordinate.W` (enum)
+- `Space.Coordinate.W.Frame` (typealias)
+- `Space.Coordinate.W.Value` (typealias)
+- `Space.Coordinate.X` (enum)
+- `Space.Coordinate.X.Frame` (typealias)
+- `Space.Coordinate.X.Value` (typealias)
+- `Space.Coordinate.Y` (enum)
+- `Space.Coordinate.Y.Frame` (typealias)
+- `Space.Coordinate.Y.Value` (typealias)
+- `Space.Coordinate.Z` (enum)
+- `Space.Coordinate.Z.Frame` (typealias)
+- `Space.Coordinate.Z.Value` (typealias)
+- `Space.Diameter` (typealias)
+- `Space.Displacement` (enum)
+- `Space.Displacement.Vector` (enum)
+- `Space.Displacement.Vector.Frame` (typealias)
+- `Space.Displacement.W` (enum)
+- `Space.Displacement.W.Frame` (typealias)
+- `Space.Displacement.W.Value` (typealias)
+- `Space.Displacement.X` (enum)
+- `Space.Displacement.X.Frame` (typealias)
+- `Space.Displacement.X.Value` (typealias)
+- `Space.Displacement.Y` (enum)
+- `Space.Displacement.Y.Frame` (typealias)
+- `Space.Displacement.Y.Value` (typealias)
+- `Space.Displacement.Z` (enum)
+- `Space.Displacement.Z.Frame` (typealias)
+- `Space.Displacement.Z.Value` (typealias)
+- `Space.Distance` (typealias)
+- `Space.Extent` (enum)
+- `Space.Extent.Vector` (enum)
+- `Space.Extent.Vector.Frame` (typealias)
+- `Space.Extent.X` (enum)
+- `Space.Extent.X.Frame` (typealias)
+- `Space.Extent.X.Value` (typealias)
+- `Space.Extent.Y` (enum)
+- `Space.Extent.Y.Frame` (typealias)
+- `Space.Extent.Y.Value` (typealias)
+- `Space.Extent.Z` (enum)
+- `Space.Extent.Z.Frame` (typealias)
+- `Space.Extent.Z.Value` (typealias)
+- `Space.Length` (typealias)
+- `Space.Magnitude` (typealias)
+- `Space.Measure` (enum)
+- `Space.Measure.Frame` (typealias)
+- `Space.Measure.Value` (typealias)
+- `Space.Perimeter` (typealias)
+- `Space.Physical` (enum)
+- `Space.Radius` (typealias)
+- `Space.Spatial` (protocol)
+- `Space.Volume` (typealias)
