@@ -20,7 +20,9 @@
 
         @Test
         func `Space ticks by hand`() {
-            Self.record("Tagged::Tagged.ticks", expected: 0) { Benchmark.consume(GridX.quantized(1.25).ticks) }
+            Self.record("Tagged::Tagged.ticks", expected: 0) {
+                do throws(Quantizer<Double>.Error) { Benchmark.consume(try GridX.quantized(1.25).ticks) } catch {}
+            }
         }
 
         @Test
@@ -32,7 +34,9 @@
 
         @Test
         func `Space from ticks by hand`() {
-            Self.record("Tagged::Tagged.ticks(_:)", expected: 0) { Benchmark.consume(GridX.ticks(125)) }
+            Self.record("Tagged::Tagged.ticks(_:)", expected: 0) {
+                do throws(Quantizer<Double>.Error) { Benchmark.consume(try GridX.ticks(125)) } catch {}
+            }
         }
     }
 #endif

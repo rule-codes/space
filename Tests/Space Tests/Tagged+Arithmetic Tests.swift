@@ -260,6 +260,9 @@ import Testing
         #expect([taller > width, equal > width, width > taller] == [true, false, false])
         #expect([taller >= width, equal >= width, width >= equal, width >= taller] == [true, true, true, false])
         #expect([width == equal, equal == width, width == taller, taller == width] == [true, true, false, false])
+        let shorter: Space::Space.Extent.Y<Frame>.Value<Int> = 1
+        #expect(shorter < width)
+        #expect(width > shorter)
     }
 
     @Test func `A length times an area is a volume`() {

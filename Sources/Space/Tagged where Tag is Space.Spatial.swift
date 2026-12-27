@@ -18,7 +18,7 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: SignedNume
     @_disfavoredOverload
     @inlinable
     public static prefix func - (value: Self) -> Self {
-        value.map { -$0 }
+        Self(_unchecked: -value.underlying)
     }
 }
 
@@ -35,7 +35,7 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloa
 
         @inlinable
         public var ticks: Int64 {
-            do throws(Quantizer<Underlying>.Error) { return try ticks(as: Int64.self) } catch { preconditionFailure() }
+            get throws(Quantizer<Underlying>.Error) { try ticks(as: Int64.self) }
         }
 
         public func ticks<T: FixedWidthInteger>(as type: T.Type) throws(Quantizer<Underlying>.Error) -> T {
@@ -44,13 +44,9 @@ extension Tagged::Tagged where Tag: Space::Space.Spatial, Underlying: BinaryFloa
         }
 
         @inlinable
-        public static func ticks(_ ticks: Int64) -> Self {
-            do throws(Quantizer<Underlying>.Error) {
-                let grid = try Quantizer<Underlying>(quantum: Tag.Frame.quantum(as: Underlying.self))
-                return Self(_unchecked: try grid.value(at: ticks))
-            } catch {
-                preconditionFailure()
-            }
+        public static func ticks(_ ticks: Int64) throws(Quantizer<Underlying>.Error) -> Self {
+            let grid = try Quantizer<Underlying>(quantum: Tag.Frame.quantum(as: Underlying.self))
+            return Self(_unchecked: try grid.value(at: ticks))
         }
     }
 #endif

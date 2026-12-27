@@ -240,19 +240,37 @@ extension `Tagged Tests` {
         }
 
         @Test
+        func `the most negative integer has an exact absolute value`() {
+            let lowest = Space::Space.Displacement.X<Plane>.Value<Int>(.min)
+            let size: Space::Space.Displacement.X<Plane>.Value<UInt> = abs(lowest)
+            #expect(size.underlying == Int.min.magnitude)
+        }
+
+        #if os(macOS) || os(Linux) || os(Windows)
+            @Test(.timeLimit(.minutes(1)))
+            func `negation reaches the largest integer and stops the process past it`() async {
+                let lowest = Space::Space.Displacement.X<Plane>.Value<Int>(.min + 1)
+                #expect((-lowest).underlying == .max)
+                await #expect(processExitsWith: .failure) {
+                    _ = -Space::Space.Displacement.X<Plane>.Value<Int>(.min)
+                }
+            }
+        #endif
+
+        @Test
         func `min free function`() {
             let dx1: Space::Space.Displacement.X<Plane>.Value<Double> = Tagged::Tagged(10.0)
             let dx2: Space::Space.Displacement.X<Plane>.Value<Double> = Tagged::Tagged(20.0)
-            let result = min(dx1, dx2)
-            #expect(result == 10.0)
+            #expect(min(dx1, dx2) == 10.0)
+            #expect(min(dx2, dx1) == 10.0)
         }
 
         @Test
         func `max free function`() {
             let dx1: Space::Space.Displacement.X<Plane>.Value<Double> = Tagged::Tagged(10.0)
             let dx2: Space::Space.Displacement.X<Plane>.Value<Double> = Tagged::Tagged(20.0)
-            let result = max(dx1, dx2)
-            #expect(result == 20.0)
+            #expect(max(dx1, dx2) == 20.0)
+            #expect(max(dx2, dx1) == 20.0)
         }
     }
 }

@@ -22,10 +22,10 @@ public func depth<Space, Scalar>(
 }
 
 @inlinable
-public func abs<Tag: Space::Space.Spatial, T: SignedNumeric & Comparable>(
+public func abs<Tag: Space::Space.Spatial, T: Swift::Numeric>(
     _ x: Tagged::Tagged<Tag, T>
-) -> Tagged::Tagged<Tag, T> {
-    x.map { abs($0) }
+) -> Tagged::Tagged<Tag, T.Magnitude> {
+    Tagged::Tagged(_unchecked: x.underlying.magnitude)
 }
 
 @inlinable
