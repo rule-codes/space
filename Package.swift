@@ -39,8 +39,8 @@ let package = Package(
             dependencies: [
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Quantity", package: "quantity"),
-                .product(name: "Quantizer", package: "quantizer"),
-                .product(name: "Scale", package: "scale"),
+                .product(name: "Quantizer", package: "quantizer", condition: .when(traits: ["Quantizer"])),
+                .product(name: "Scale", package: "scale", condition: .when(traits: ["Scale"])),
             ],
             path: "Sources/Space"
         ),
@@ -49,8 +49,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Space"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Quantizer", package: "quantizer"),
-                .product(name: "Scale", package: "scale"),
+                .product(name: "Quantizer", package: "quantizer", condition: .when(traits: ["Quantizer"])),
+                .product(name: "Scale", package: "scale", condition: .when(traits: ["Scale"])),
             ],
             path: "Tests/Space Tests"
         ),
