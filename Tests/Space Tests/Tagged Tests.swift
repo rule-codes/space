@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
@@ -247,7 +248,7 @@ extension `Tagged Tests` {
         }
 
         #if os(macOS) || os(Linux) || os(Windows)
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `negation reaches the largest integer and stops the process past it`() async {
                 let lowest = Space::Space.Displacement.X<Plane>.Value<Int>(.min + 1)
                 #expect((-lowest).underlying == .max)

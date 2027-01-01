@@ -32,6 +32,7 @@ let package = Package(
             url: "https://github.com/rule-codes/scale",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -51,6 +52,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Quantizer", package: "quantizer", condition: .when(traits: ["Quantizer"])),
                 .product(name: "Scale", package: "scale", condition: .when(traits: ["Scale"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Space Tests"
         ),
